@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b2k4if1g2wjkc"]
+
+[ext_resource type="Script" uid="uid://cv3dw30sxputs" path="res://scripts/player_arrow.gd" id="1_i680v"]
+[ext_resource type="Texture2D" uid="uid://dsur3gxaw7wo1" path="res://Assets/arrow.png" id="2_pm6wr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7rdh"]
+albedo_texture = ExtResource("2_pm6wr")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_f3js1"]
+size = Vector3(0.04, 0.04, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xfwa8"]
+size = Vector3(0.05, 0.05, 0.5)
+
+[node name="PlayerArrow" type="Area3D" unique_id=1152584737]
+script = ExtResource("1_i680v")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1453261319]
+material_override = SubResource("StandardMaterial3D_x7rdh")
+mesh = SubResource("BoxMesh_f3js1")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1237551152]
+shape = SubResource("BoxShape3D_xfwa8")

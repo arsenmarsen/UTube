@@ -1,0 +1,13 @@
+{
+  "args_summary": "call_method(scene_path=res://scenes/_gen_cracks.tscn, node_path=., method=generate)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000460/files/scenes/_gen_cracks.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/_gen_cracks.tscn"
+    }
+  ],
+  "id": "000460",
+  "timestamp": 1793095697.0,
+  "tool": "call_method"
+}

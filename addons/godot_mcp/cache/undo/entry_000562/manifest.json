@@ -1,0 +1,20 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/furnace.gd"
+    },
+    {
+      "kind": "created",
+      "path": "res://scripts/furnace_ui.gd"
+    },
+    {
+      "kind": "created",
+      "path": "res://scenes/furnace_ui.tscn"
+    }
+  ],
+  "id": "000562",
+  "timestamp": 1793112563.0,
+  "tool": "batch_execute"
+}

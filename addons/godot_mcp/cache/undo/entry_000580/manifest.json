@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scenes/furnace.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000580/files/scenes/furnace.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/furnace.tscn"
+    }
+  ],
+  "id": "000580",
+  "timestamp": 1793113143.0,
+  "tool": "write_file"
+}

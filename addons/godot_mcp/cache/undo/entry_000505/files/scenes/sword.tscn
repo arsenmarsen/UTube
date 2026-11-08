@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="Blade"]
+size = Vector3(0.06, 0.5, 0.02)
+
+[sub_resource type="BoxMesh" id="Guard"]
+size = Vector3(0.2, 0.04, 0.04)
+
+[sub_resource type="BoxMesh" id="Handle"]
+size = Vector3(0.04, 0.18, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="MatStone"]
+albedo_color = Color(0.55, 0.55, 0.58, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="MatBrown"]
+albedo_color = Color(0.35, 0.22, 0.12, 1)
+roughness = 1.0
+
+[node name="Sword" type="Node3D"]
+
+[node name="Blade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Blade")
+material_override = SubResource("MatStone")
+
+[node name="Guard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("Guard")
+material_override = SubResource("MatStone")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 0)
+mesh = SubResource("Handle")
+material_override = SubResource("MatBrown")

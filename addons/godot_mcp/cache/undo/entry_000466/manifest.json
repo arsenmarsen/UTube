@@ -1,0 +1,32 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/biter_pig.tscn"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000466/files/scripts/pig.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/pig.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000466/files/scripts/dialog.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/dialog.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000466/files/scripts/world.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/world.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000466/files/scripts/level_1.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/level_1.gd"
+    }
+  ],
+  "id": "000466",
+  "timestamp": 1793096964.0,
+  "tool": "batch_execute"
+}

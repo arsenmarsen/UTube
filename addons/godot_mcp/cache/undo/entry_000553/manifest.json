@@ -1,0 +1,17 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://shaders/furnace.gdshader"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000553/files/scenes/furnace.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/furnace.tscn"
+    }
+  ],
+  "id": "000553",
+  "timestamp": 1793112044.0,
+  "tool": "batch_execute"
+}

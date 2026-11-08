@@ -1,0 +1,13 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000546/files/scripts/audio.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/audio.gd"
+    }
+  ],
+  "id": "000546",
+  "timestamp": 1793110281.0,
+  "tool": "batch_execute"
+}

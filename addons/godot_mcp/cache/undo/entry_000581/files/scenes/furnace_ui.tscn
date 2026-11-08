@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://doleu7vus6b51"]
+
+[ext_resource type="Script" uid="uid://bxk1q2sngfr8w" path="res://scripts/furnace_ui.gd" id="1_v4w4n"]
+
+[node name="FurnaceUI" type="CanvasLayer" unique_id=831009053]
+script = ExtResource("1_v4w4n")
+
+[node name="Panel" type="Panel" parent="." unique_id=2124042728]
+offset_left = 400.0
+offset_top = 150.0
+offset_right = 850.0
+offset_bottom = 480.0
+
+[node name="SlotInput" type="TextureRect" parent="Panel" unique_id=958871773]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 60.0
+offset_right = 130.0
+offset_bottom = 150.0
+mouse_filter = 0
+stretch_mode = 5
+
+[node name="SlotFuel" type="TextureRect" parent="Panel" unique_id=1665089828]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 200.0
+offset_right = 130.0
+offset_bottom = 290.0
+stretch_mode = 5
+
+[node name="SlotOutput" type="TextureRect" parent="Panel" unique_id=1766358511]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 60.0
+offset_right = 450.0
+offset_bottom = 150.0
+mouse_filter = 0
+stretch_mode = 5
+
+[node name="Progress" type="ProgressBar" parent="Panel" unique_id=1055877142]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 90.0
+offset_right = 340.0
+offset_bottom = 120.0
+
+[node name="CloseBtn" type="Button" parent="Panel" unique_id=2033328766]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 270.0
+offset_right = 450.0
+offset_bottom = 310.0
+text = "X"
+
+[node name="Hint" type="Label" parent="Panel" unique_id=1303470021]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = 460.0
+offset_bottom = 50.0
+
+[connection signal="gui_input" from="Panel/SlotInput" to="." method="_on_slot_input_gui_input"]
+[connection signal="gui_input" from="Panel/SlotOutput" to="." method="_on_slot_output_gui_input"]

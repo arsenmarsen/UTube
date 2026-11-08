@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/witch.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/witch.tscn"
+    }
+  ],
+  "id": "000474",
+  "timestamp": 1793097968.0,
+  "tool": "write_file"
+}

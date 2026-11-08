@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scenes/villager.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000464/files/scenes/villager.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/villager.tscn"
+    }
+  ],
+  "id": "000464",
+  "timestamp": 1793096510.0,
+  "tool": "write_file"
+}

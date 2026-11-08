@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bh1and4cu1xi2"]
+
+[ext_resource type="Script" uid="uid://bubea7j3xd8s6" path="res://scripts/tools/gen_skeleton.gd" id="1_u71jv"]
+
+[node name="GenSkeleton" type="Node" unique_id=76612490]
+script = ExtResource("1_u71jv")

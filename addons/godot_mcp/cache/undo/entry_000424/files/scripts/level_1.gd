@@ -1,0 +1,151 @@
+extends Node3D
+
+const MENU := "res://scenes/menu.tscn"
+
+var world: Node3D
+var player: CharacterBody3D
+var touch_ui: Control
+var hunger: Control
+var hotbar: Control
+var day_cycle: Control
+var dialog: CanvasLayer
+
+
+func _ready() -> void:
+	world = $World
+	player = $Player
+	touch_ui = get_node_or_null("UI/TouchUI")
+	hunger = get_node_or_null("UI/Hunger")
+	hotbar = get_node_or_null("UI/Hotbar")
+	day_cycle = get_node_or_null("UI/DayCycle")
+	dialog = get_node_or_null("Dialog")
+	player.break_requested.connect(world.on_break_requested)
+	player.fell_off_map.connect(_on_fell_off_map)
+	if hunger:
+		player.ate.connect(hunger.feed)
+		hunger.died.connect(_on_died)
+	if hotbar:
+		player.bind_hotbar(hotbar)
+		hotbar.add_item("arrow", 3)
+		player._on_slot_changed(hotbar.selected)
+	player.bind_grid(world.grid)
+	world.chicken_picked.connect(_on_chicken_picked)
+	world.dirt_picked.connect(_on_dirt_picked)
+	world.arrow_picked.connect(_on_arrow_picked)
+	world.pig_reached_player.connect(_on_pig_reached)
+	if dialog:
+		dialog.accepted.connect(_on_pig_accepted)
+		dialog.refused.connect(_on_pig_refused)
+	world.trader_reached.connect(_on_trader_reached)
+	if dialog:
+		dialog.trade_accepted.connect(_on_trade_accepted)
+		dialog.trade_refused.connect(_on_trade_refused)
+	world.spawn_trader()
+	if day_cycle:
+		day_cycle.setup($Sun, $Environment)
+		day_cycle.night_started.connect(world.start_night)
+		day_cycle.night_started.connect(_on_night_started)
+		day_cycle.day_started.connect(_on_day_started)
+	world.player_hit.connect(_on_player_hit)
+	world.all_zombies_dead.connect(_on_all_zombies_dead)
+	world.spawn_chicken()
+	if touch_ui:
+		if OS.has_feature("mobile"):
+			touch_ui.move_changed.connect(player.set_move)
+			touch_ui.look_delta.connect(player.look)
+			touch_ui.break_block.connect(player.attack)
+		else:
+			touch_ui.hide()
+
+
+func _on_player_hit(amount: int) -> void:
+	if hunger:
+		hunger.damage(amount)
+	player.on_hit()
+
+
+func _on_all_zombies_dead() -> void:
+	if day_cycle:
+		day_cycle.start_day()
+
+
+func _on_trader_reached() -> void:
+	if dialog:
+		dialog.show_trade("Лук", "0 земли", true)
+
+
+func _on_trade_accepted() -> void:
+	if hotbar:
+		hotbar.add_item("bow", 1)
+		player._on_slot_changed(hotbar.selected)
+	var trader: Node3D = world.get_trader()
+	if trader:
+		trader.enter_hero_mode()
+
+
+func _on_trade_refused() -> void:
+	var trader: Node3D = world.get_trader()
+	if trader:
+		trader.die_like_zombie()
+
+
+func _on_pig_reached() -> void:
+	if dialog:
+		var has_enough: bool = hotbar != null and hotbar.count_of("chicken") >= 5
+		dialog.show_offer(has_enough)
+
+
+func _on_pig_accepted() -> void:
+	if hotbar and hotbar.remove_many("chicken", 5):
+		var pig: Node3D = world.get_pig()
+		if pig:
+			pig.enter_hero_mode()
+
+
+func _on_pig_refused() -> void:
+	var pig: Node3D = world.get_pig()
+	if pig:
+		pig.die_like_zombie()
+
+
+func _on_fell_off_map() -> void:
+	if hunger:
+		hunger.kill_all()
+
+
+func _on_arrow_picked() -> void:
+	if hotbar:
+		hotbar.add_item("arrow", 1)
+		player._on_slot_changed(hotbar.selected)
+
+
+func _on_dirt_picked() -> void:
+	if hotbar:
+		hotbar.add_item("dirt", 1)
+		player._on_slot_changed(hotbar.selected)
+
+
+func _on_night_started() -> void:
+	var pig: Node3D = world.get_pig()
+	if pig:
+		pig.set_night(true)
+
+
+func _on_day_started(day_number: int) -> void:
+	world.spawn_chicken()
+	if day_number == 1:
+		world.spawn_pig()
+	var pig: Node3D = world.get_pig()
+	if pig:
+		pig.set_night(false)
+
+
+func _on_chicken_picked() -> void:
+	if hotbar:
+		hotbar.add_item("chicken", 1)
+		player._on_slot_changed(hotbar.selected)
+
+
+func _on_died() -> void:
+	await get_tree().create_timer(5.0).timeout
+	get_tree().change_scene_to_file(MENU)

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c3y4v0ho3o7kl"]
+
+[ext_resource type="Script" uid="uid://tpbkbxywc77a" path="res://scripts/tools/gen_witch.gd" id="1_bt6ml"]
+
+[node name="GenWitch" type="Node" unique_id=62516987]
+script = ExtResource("1_bt6ml")

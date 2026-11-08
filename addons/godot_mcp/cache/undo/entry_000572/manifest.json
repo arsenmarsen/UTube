@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000572/files/scripts/furnace.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/furnace.gd"
+    }
+  ],
+  "id": "000572",
+  "timestamp": 1793112917.0,
+  "tool": "edit_script"
+}

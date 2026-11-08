@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ig3onivjjk5e"]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1_yqeox"]
+
+[node name="Menu" type="Control" unique_id=1039630749]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_yqeox")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1686428641]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.08235294, 0.101960786, 0.13333334, 1)
+
+[node name="Title" type="Label" parent="." unique_id=483096770]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 56.0
+offset_right = 320.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.9019608, 0.92941177, 0.96862745, 1)
+theme_override_font_sizes/font_size = 40
+text = "Выбери уровень"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="CenterContainer" parent="." unique_id=694369443]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Grid" type="GridContainer" parent="Center" unique_id=712021997]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 3

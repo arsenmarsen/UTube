@@ -1,0 +1,28 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000586/files/scenes/chicken_raw.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/chicken_raw.tscn"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000586/files/scenes/furnace_ui.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/furnace_ui.tscn"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000586/files/scripts/hotbar.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hotbar.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000586/files/scripts/furnace_ui.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/furnace_ui.gd"
+    }
+  ],
+  "id": "000586",
+  "timestamp": 1793113818.0,
+  "tool": "batch_execute"
+}

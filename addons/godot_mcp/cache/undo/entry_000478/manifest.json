@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scenes/witch.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000478/files/scenes/witch.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/witch.tscn"
+    }
+  ],
+  "id": "000478",
+  "timestamp": 1793098144.0,
+  "tool": "write_file"
+}

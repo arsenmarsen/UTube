@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000487/files/scenes/witch.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/witch.tscn"
+    }
+  ],
+  "id": "000487",
+  "timestamp": 1793099000.0,
+  "tool": "edit_script"
+}

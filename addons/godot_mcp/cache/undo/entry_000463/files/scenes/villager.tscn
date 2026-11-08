@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[sub_resource type="CapsuleShape3D" id="Shape"]
+radius = 0.3
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="Mat"]
+albedo_color = Color(0.55, 0.42, 0.35, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="HeadMesh"]
+size = Vector3(0.5, 0.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BodyMesh"]
+size = Vector3(0.5, 0.9, 0.375)
+
+[sub_resource type="BoxMesh" id="ArmsMesh"]
+size = Vector3(0.75, 0.3, 0.4)
+
+[sub_resource type="BoxMesh" id="LegMesh"]
+size = Vector3(0.18, 0.45, 0.18)
+
+[node name="Villager" type="CharacterBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("Shape")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("HeadMesh")
+material_override = SubResource("Mat")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BodyMesh")
+material_override = SubResource("Mat")
+
+[node name="FoldedArms" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("ArmsMesh")
+material_override = SubResource("Mat")
+
+[node name="RightLeg" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.225, 0)
+mesh = SubResource("LegMesh")
+material_override = SubResource("Mat")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.225, 0)
+mesh = SubResource("LegMesh")
+material_override = SubResource("Mat")

@@ -1,0 +1,28 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000403/files/scripts/zombie.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/zombie.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000403/files/scripts/skeleton.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/skeleton.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000403/files/scripts/explosion_fx.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/explosion_fx.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000403/files/scripts/hunger.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hunger.gd"
+    }
+  ],
+  "id": "000403",
+  "timestamp": 1793090241.0,
+  "tool": "batch_execute"
+}

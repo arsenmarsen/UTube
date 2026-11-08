@@ -1,0 +1,13 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000517/files/scripts/world.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/world.gd"
+    }
+  ],
+  "id": "000517",
+  "timestamp": 1793103752.0,
+  "tool": "batch_execute"
+}

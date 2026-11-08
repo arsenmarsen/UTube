@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://scripts/tools/gen_cracks.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/tools/gen_cracks.gd"
+    }
+  ],
+  "id": "000453",
+  "timestamp": 1793095421.0,
+  "tool": "create_script"
+}

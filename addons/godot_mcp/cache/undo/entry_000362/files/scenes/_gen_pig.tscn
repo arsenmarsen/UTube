@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3ims55xwgfku"]
+
+[ext_resource type="Script" uid="uid://10dghsgblnxy" path="res://scripts/tools/gen_pig.gd" id="1_bbawn"]
+
+[node name="GenPig" type="Node" unique_id=349178399]
+script = ExtResource("1_bbawn")

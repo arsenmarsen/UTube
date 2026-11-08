@@ -1,0 +1,28 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000542/files/scripts/zombie.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/zombie.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000542/files/scripts/skeleton.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/skeleton.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000542/files/scripts/chicken_mob.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/chicken_mob.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000542/files/scripts/witch.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/witch.gd"
+    }
+  ],
+  "id": "000542",
+  "timestamp": 1793108599.0,
+  "tool": "batch_execute"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://scripts/player_arrow.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/player_arrow.gd"
+    }
+  ],
+  "id": "000420",
+  "timestamp": 1793092203.0,
+  "tool": "create_script"
+}

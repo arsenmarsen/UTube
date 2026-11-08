@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ch4gqh4nvj7pq"]
+
+[ext_resource type="Script" uid="uid://dxq62hq0lgtu7" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://ch60ijpivelud" path="res://scripts/hand.gd" id="2_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2els"]
+shading_mode = 0
+albedo_color = Color(0.7882353, 0.627451, 0.47843137, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qhqgy"]
+size = Vector3(0.24, 0.62, 0.24)
+
+[node name="Player" type="CharacterBody3D" unique_id=879382072]
+script = ExtResource("1_3vyb7")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=362412291]
+shape = SubResource("CapsuleShape3D_g2els")
+
+[node name="Head" type="Node3D" parent="." unique_id=853893507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1300034510]
+current = true
+fov = 70.0
+far = 1000.0
+
+[node name="Hand" type="Node3D" parent="Head/Camera3D" unique_id=2090669823]
+transform = Transform3D(0.9618306, -0.0638172, -0.26610032, 0.17889123, 0.88249815, 0.43496552, 0.20707475, -0.46596614, 0.86023, 0.62, -0.52, -0.7)
+script = ExtResource("2_g2els")
+
+[node name="Bob" type="Node3D" parent="Head/Camera3D/Hand" unique_id=1014586518]
+
+[node name="Arm" type="MeshInstance3D" parent="Head/Camera3D/Hand/Bob" unique_id=261924289]
+transform = Transform3D(0.97871566, 0.14969842, -0.14037812, -0.09378079, 0.9346798, 0.3428978, 0.18253985, -0.3224347, 0.9288246, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_g2els")
+mesh = SubResource("BoxMesh_qhqgy")

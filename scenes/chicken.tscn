@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bm816cgweg0vj"]
+
+[ext_resource type="Script" uid="uid://caim5qo38lyk1" path="res://scripts/chicken.gd" id="1_1yv3s"]
+[ext_resource type="Texture2D" uid="uid://dyv2hfkddtewg" path="res://Assets/CHIENCOOK.png" id="2_nutj5"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rc7ma"]
+radius = 1.2
+
+[node name="Chicken" type="Node3D" unique_id=575696231]
+script = ExtResource("1_1yv3s")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1840788850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+pixel_size = 0.004
+billboard = 1
+texture_filter = 4
+texture = ExtResource("2_nutj5")
+
+[node name="Area" type="Area3D" parent="." unique_id=89896153]
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Area" unique_id=967578830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("SphereShape3D_rc7ma")

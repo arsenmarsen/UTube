@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cgoj01i4ovaiw"]
+
+[ext_resource type="Script" uid="uid://b2wbql2142yhp" path="res://scripts/furnace.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://nvgi3gscikp7" path="res://Assets/PECHFACE.png" id="2_face"]
+[ext_resource type="Texture2D" uid="uid://5cigqvcg0o6p" path="res://Assets/PECHBOK.png" id="3_side"]
+[ext_resource type="Texture2D" uid="uid://dmssp5iaks8mf" path="res://Assets/PECHDOWNUP.png" id="4_top"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_face"]
+cull_mode = 2
+albedo_texture = ExtResource("2_face")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="Quad_1"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_side"]
+cull_mode = 2
+albedo_texture = ExtResource("3_side")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_top"]
+cull_mode = 2
+albedo_texture = ExtResource("4_top")
+texture_filter = 0
+
+[node name="Furnace" type="StaticBody3D" unique_id=1399689727]
+script = ExtResource("1_script")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=197813386]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Front" type="MeshInstance3D" parent="." unique_id=260607831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+material_override = SubResource("Mat_face")
+mesh = SubResource("Quad_1")
+
+[node name="Back" type="MeshInstance3D" parent="." unique_id=1678192721]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.5)
+material_override = SubResource("Mat_side")
+mesh = SubResource("Quad_1")
+
+[node name="Right" type="MeshInstance3D" parent="." unique_id=1362432496]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.5, 0, 0)
+material_override = SubResource("Mat_side")
+mesh = SubResource("Quad_1")
+
+[node name="Left" type="MeshInstance3D" parent="." unique_id=1859370634]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.5, 0, 0)
+material_override = SubResource("Mat_side")
+mesh = SubResource("Quad_1")
+
+[node name="Top" type="MeshInstance3D" parent="." unique_id=1125105658]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, 0)
+material_override = SubResource("Mat_top")
+mesh = SubResource("Quad_1")
+
+[node name="Bottom" type="MeshInstance3D" parent="." unique_id=1204811140]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.5, 0)
+material_override = SubResource("Mat_top")
+mesh = SubResource("Quad_1")
+
+[node name="FireLight" type="OmniLight3D" parent="." unique_id=1166896448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.8)
+light_color = Color(1, 0.6666667, 0.2, 1)
+light_energy = 0.0

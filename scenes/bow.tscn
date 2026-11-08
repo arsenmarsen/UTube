@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/bed_wood.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/bed_white.png" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+cull_mode = 2
+albedo_texture = ExtResource("1")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BowSeg"]
+size = Vector3(0.05, 0.15, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="MatString"]
+cull_mode = 2
+albedo_texture = ExtResource("2")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BowString"]
+size = Vector3(0.01, 0.6, 0.01)
+
+[node name="Bow" type="Node3D"]
+transform = Transform3D(1.4, 0, 0, 0, 0, 1.4, 0, -1.4, 0, 0, 0, 0)
+
+[node name="Seg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, -0.707, 0, 0.707, 0.707, 0, 0.28, -0.02)
+material_override = SubResource("MatWood")
+mesh = SubResource("BowSeg")
+
+[node name="Seg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.96, -0.26, 0, 0.26, 0.96, 0, 0.15, -0.09)
+material_override = SubResource("MatWood")
+mesh = SubResource("BowSeg")
+
+[node name="Seg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.13)
+material_override = SubResource("MatWood")
+mesh = SubResource("BowSeg")
+
+[node name="Seg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.96, 0.26, 0, -0.26, 0.96, 0, -0.15, -0.09)
+material_override = SubResource("MatWood")
+mesh = SubResource("BowSeg")
+
+[node name="Seg5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, -0.28, -0.02)
+material_override = SubResource("MatWood")
+mesh = SubResource("BowSeg")
+
+[node name="String" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+material_override = SubResource("MatString")
+mesh = SubResource("BowString")

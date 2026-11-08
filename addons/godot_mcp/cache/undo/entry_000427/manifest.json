@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/bow.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/bow.tscn"
+    }
+  ],
+  "id": "000427",
+  "timestamp": 1793092540.0,
+  "tool": "write_file"
+}

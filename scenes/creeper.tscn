@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://dchr3bmji1xsm"]
+
+[ext_resource type="Texture2D" uid="uid://bpmqimq0ahdhm" path="res://Assets/creeper_face.png" id="1"]
+[ext_resource type="Script" uid="uid://dkdyioeeko8ou" path="res://scripts/creeper.gd" id="1_cbhsj"]
+[ext_resource type="Texture2D" uid="uid://48rumnwlfmu6" path="res://Assets/creeper_head_side.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b7apxo22s74om" path="res://Assets/creeper_head_top.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://ce2u64hxtr2on" path="res://Assets/creeper_body_front.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://daio6oa4i3bxe" path="res://Assets/creeper_body_side.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cv8e6mp2s6v1x" path="res://Assets/creeper_body_top.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://dq0jflqg25tv3" path="res://Assets/creeper_leg.png" id="7"]
+
+[sub_resource type="CapsuleShape3D" id="Shape"]
+radius = 0.25
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="MatFace"]
+cull_mode = 2
+albedo_texture = ExtResource("1")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadHead"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="MatSide"]
+cull_mode = 2
+albedo_texture = ExtResource("2")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="MatTop"]
+cull_mode = 2
+albedo_texture = ExtResource("3")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="MatBodyF"]
+cull_mode = 2
+albedo_texture = ExtResource("4")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadBodyF"]
+size = Vector2(0.5, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="MatBodyS"]
+cull_mode = 2
+albedo_texture = ExtResource("5")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadBodyS"]
+size = Vector2(0.25, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="MatBodyT"]
+cull_mode = 2
+albedo_texture = ExtResource("6")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadBodyT"]
+size = Vector2(0.5, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="MatLeg"]
+cull_mode = 2
+albedo_texture = ExtResource("7")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="Leg"]
+size = Vector3(0.25, 0.375, 0.25)
+
+[node name="Creeper" type="CharacterBody3D" unique_id=1298609244]
+script = ExtResource("1_cbhsj")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=817095019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("Shape")
+
+[node name="Head" type="Node3D" parent="." unique_id=1085921245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.375, 0)
+
+[node name="Face" type="MeshInstance3D" parent="Head" unique_id=1708371341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.251)
+material_override = SubResource("MatFace")
+mesh = SubResource("QuadHead")
+
+[node name="Back" type="MeshInstance3D" parent="Head" unique_id=1282467020]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.251)
+material_override = SubResource("MatSide")
+mesh = SubResource("QuadHead")
+
+[node name="Top" type="MeshInstance3D" parent="Head" unique_id=1677064219]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.251, 0)
+material_override = SubResource("MatTop")
+mesh = SubResource("QuadHead")
+
+[node name="Bottom" type="MeshInstance3D" parent="Head" unique_id=1505377625]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.251, 0)
+material_override = SubResource("MatTop")
+mesh = SubResource("QuadHead")
+
+[node name="Left" type="MeshInstance3D" parent="Head" unique_id=405137533]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.251, 0, 0)
+material_override = SubResource("MatSide")
+mesh = SubResource("QuadHead")
+
+[node name="Right" type="MeshInstance3D" parent="Head" unique_id=1581941560]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.251, 0, 0)
+material_override = SubResource("MatSide")
+mesh = SubResource("QuadHead")
+
+[node name="Body" type="Node3D" parent="." unique_id=39475681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="Front" type="MeshInstance3D" parent="Body" unique_id=2064999008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.126)
+material_override = SubResource("MatBodyF")
+mesh = SubResource("QuadBodyF")
+
+[node name="Back" type="MeshInstance3D" parent="Body" unique_id=751553369]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.126)
+material_override = SubResource("MatBodyF")
+mesh = SubResource("QuadBodyF")
+
+[node name="Left" type="MeshInstance3D" parent="Body" unique_id=679085786]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.251, 0, 0)
+material_override = SubResource("MatBodyS")
+mesh = SubResource("QuadBodyS")
+
+[node name="Right" type="MeshInstance3D" parent="Body" unique_id=2134957602]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.251, 0, 0)
+material_override = SubResource("MatBodyS")
+mesh = SubResource("QuadBodyS")
+
+[node name="Top" type="MeshInstance3D" parent="Body" unique_id=985931718]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.376, 0)
+material_override = SubResource("MatBodyT")
+mesh = SubResource("QuadBodyT")
+
+[node name="Bottom" type="MeshInstance3D" parent="Body" unique_id=1065394310]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.376, 0)
+material_override = SubResource("MatBodyT")
+mesh = SubResource("QuadBodyT")
+
+[node name="LegFrontLeft" type="Node3D" parent="." unique_id=75570367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0.375, 0.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegFrontLeft" unique_id=71705946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
+material_override = SubResource("MatLeg")
+mesh = SubResource("Leg")
+
+[node name="LegFrontRight" type="Node3D" parent="." unique_id=666785258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.375, 0.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegFrontRight" unique_id=1132795232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
+material_override = SubResource("MatLeg")
+mesh = SubResource("Leg")
+
+[node name="LegBackLeft" type="Node3D" parent="." unique_id=260575723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0.375, -0.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegBackLeft" unique_id=1970042654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
+material_override = SubResource("MatLeg")
+mesh = SubResource("Leg")
+
+[node name="LegBackRight" type="Node3D" parent="." unique_id=23630090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.375, -0.125)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegBackRight" unique_id=1259784703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
+material_override = SubResource("MatLeg")
+mesh = SubResource("Leg")

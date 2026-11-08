@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://pcmpw7udhnu5"]
+
+[ext_resource type="Texture2D" uid="uid://dclrdpk3rcby6" path="res://Assets/zhead.png" id="1"]
+[ext_resource type="Script" uid="uid://ys1tj7igarph" path="res://scripts/zombie.gd" id="1_ida1p"]
+[ext_resource type="Texture2D" uid="uid://cersqvjogbwhs" path="res://Assets/zheadup.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://yo72f47fucc7" path="res://Assets/zheaddown.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bji7ksmrbal5q" path="res://Assets/zheadhear.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://c7imcol6npgb6" path="res://Assets/ZTORSFRONT.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bcie4ermer67t" path="res://Assets/ZTORSBACK.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://mqe0redlk5hf" path="res://Assets/ZTORSBOCC.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://ygjlb6rd3q06" path="res://Assets/ZHAND1.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://e1wtwvt8wd5l" path="res://Assets/ZHEAD2.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://cfj2r7233dn4y" path="res://Assets/ZFOOT1.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dn4ymxs0hf3sp" path="res://Assets/ZFOOT2.png" id="11"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(0.5, 1.8, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="MatFace"]
+cull_mode = 2
+albedo_texture = ExtResource("1")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadHead"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="MatUp"]
+cull_mode = 2
+albedo_texture = ExtResource("2")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="MatDown"]
+cull_mode = 2
+albedo_texture = ExtResource("3")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="MatSide"]
+cull_mode = 2
+albedo_texture = ExtResource("4")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="MatTorsF"]
+cull_mode = 2
+albedo_texture = ExtResource("5")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadTorsF"]
+size = Vector2(0.5, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="MatTorsB"]
+cull_mode = 2
+albedo_texture = ExtResource("6")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="MatTorsS"]
+cull_mode = 2
+albedo_texture = ExtResource("7")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadTorsS"]
+size = Vector2(0.25, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="MatArmTop"]
+cull_mode = 2
+albedo_color = Color(0, 0.85, 0.85, 1)
+
+[sub_resource type="QuadMesh" id="QuadArmTop"]
+size = Vector2(0.3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="MatArmBottom"]
+cull_mode = 2
+albedo_color = Color(0.1, 0.35, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatHand1"]
+cull_mode = 2
+albedo_texture = ExtResource("8")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadArm"]
+size = Vector2(0.3, 0.75)
+
+[sub_resource type="QuadMesh" id="QuadArmS"]
+size = Vector2(0.3, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="MatHand2"]
+cull_mode = 2
+albedo_texture = ExtResource("9")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="MatFoot1"]
+cull_mode = 2
+albedo_texture = ExtResource("10")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="FootMesh"]
+size = Vector3(0.25, 0.75, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="MatFoot2"]
+cull_mode = 2
+albedo_texture = ExtResource("11")
+texture_filter = 0
+
+[node name="Zombie" type="CharacterBody3D" unique_id=1329084957]
+script = ExtResource("1_ida1p")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1770121471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape")
+
+[node name="Head" type="Node3D" parent="." unique_id=313395923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+
+[node name="Face" type="MeshInstance3D" parent="Head" unique_id=227829439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.251)
+material_override = SubResource("MatFace")
+mesh = SubResource("QuadHead")
+
+[node name="Back" type="MeshInstance3D" parent="Head" unique_id=813630260]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.251)
+material_override = SubResource("MatUp")
+mesh = SubResource("QuadHead")
+
+[node name="Top" type="MeshInstance3D" parent="Head" unique_id=105956627]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.251, 0)
+material_override = SubResource("MatUp")
+mesh = SubResource("QuadHead")
+
+[node name="Bottom" type="MeshInstance3D" parent="Head" unique_id=1607598519]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.251, 0)
+material_override = SubResource("MatDown")
+mesh = SubResource("QuadHead")
+
+[node name="Left" type="MeshInstance3D" parent="Head" unique_id=678535994]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.251, 0, 0)
+material_override = SubResource("MatSide")
+mesh = SubResource("QuadHead")
+
+[node name="Right" type="MeshInstance3D" parent="Head" unique_id=1298624661]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.251, 0, 0)
+material_override = SubResource("MatSide")
+mesh = SubResource("QuadHead")
+
+[node name="Body" type="Node3D" parent="." unique_id=2009354567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0)
+
+[node name="Front" type="MeshInstance3D" parent="Body" unique_id=1531090024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.126)
+material_override = SubResource("MatTorsF")
+mesh = SubResource("QuadTorsF")
+
+[node name="Back" type="MeshInstance3D" parent="Body" unique_id=1992059301]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.126)
+material_override = SubResource("MatTorsB")
+mesh = SubResource("QuadTorsF")
+
+[node name="Left" type="MeshInstance3D" parent="Body" unique_id=1174250582]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.251, 0, 0)
+material_override = SubResource("MatTorsS")
+mesh = SubResource("QuadTorsS")
+
+[node name="Right" type="MeshInstance3D" parent="Body" unique_id=950540975]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.251, 0, 0)
+material_override = SubResource("MatTorsS")
+mesh = SubResource("QuadTorsS")
+
+[node name="RightArm" type="Node3D" parent="." unique_id=2013563841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.125, 0)
+
+[node name="Top" type="MeshInstance3D" parent="RightArm" unique_id=1756845955]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.376, 0)
+material_override = SubResource("MatArmTop")
+mesh = SubResource("QuadArmTop")
+
+[node name="Bottom" type="MeshInstance3D" parent="RightArm" unique_id=120997577]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.376, 0)
+material_override = SubResource("MatArmBottom")
+mesh = SubResource("QuadArmTop")
+
+[node name="Front" type="MeshInstance3D" parent="RightArm" unique_id=939824604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.151)
+material_override = SubResource("MatHand1")
+mesh = SubResource("QuadArm")
+
+[node name="Back" type="MeshInstance3D" parent="RightArm" unique_id=1060576933]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.151)
+material_override = SubResource("MatHand1")
+mesh = SubResource("QuadArm")
+
+[node name="Left" type="MeshInstance3D" parent="RightArm" unique_id=1198180379]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.151, 0, 0)
+material_override = SubResource("MatHand1")
+mesh = SubResource("QuadArmS")
+
+[node name="Right" type="MeshInstance3D" parent="RightArm" unique_id=566909398]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.151, 0, 0)
+material_override = SubResource("MatHand1")
+mesh = SubResource("QuadArmS")
+
+[node name="LeftArm" type="Node3D" parent="." unique_id=2083842387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.125, 0)
+
+[node name="Top" type="MeshInstance3D" parent="LeftArm" unique_id=425834431]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.376, 0)
+material_override = SubResource("MatArmTop")
+mesh = SubResource("QuadArmTop")
+
+[node name="Bottom" type="MeshInstance3D" parent="LeftArm" unique_id=1966896262]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.376, 0)
+material_override = SubResource("MatArmBottom")
+mesh = SubResource("QuadArmTop")
+
+[node name="Front" type="MeshInstance3D" parent="LeftArm" unique_id=1315917420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.151)
+material_override = SubResource("MatHand2")
+mesh = SubResource("QuadArm")
+
+[node name="Back" type="MeshInstance3D" parent="LeftArm" unique_id=327652814]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.151)
+material_override = SubResource("MatHand2")
+mesh = SubResource("QuadArm")
+
+[node name="Left" type="MeshInstance3D" parent="LeftArm" unique_id=449433396]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.151, 0, 0)
+material_override = SubResource("MatHand2")
+mesh = SubResource("QuadArmS")
+
+[node name="Right" type="MeshInstance3D" parent="LeftArm" unique_id=1484744164]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.151, 0, 0)
+material_override = SubResource("MatHand2")
+mesh = SubResource("QuadArmS")
+
+[node name="RightLeg" type="MeshInstance3D" parent="." unique_id=1629904750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0.375, 0)
+material_override = SubResource("MatFoot1")
+mesh = SubResource("FootMesh")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="." unique_id=1463665023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.375, 0)
+material_override = SubResource("MatFoot2")
+mesh = SubResource("FootMesh")

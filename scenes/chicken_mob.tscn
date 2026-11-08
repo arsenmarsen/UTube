@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cdgfawechfyo8"]
+
+[ext_resource type="Texture2D" uid="uid://dcr4pjrln8w2f" path="res://Assets/chicken_head_face.png" id="1"]
+[ext_resource type="Script" uid="uid://d4knu6v6bo4vt" path="res://scripts/chicken_mob.gd" id="1_v8ubd"]
+[ext_resource type="Texture2D" uid="uid://bkwgrm8cwybex" path="res://Assets/chicken_head_side.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bvhp0bsdgmwho" path="res://Assets/chicken_body.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b4ftmf5t7cd2" path="res://Assets/chicken_beak.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cy5xi51wgd0hf" path="res://Assets/chicken_wattle.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://0piyo4lobg5y" path="res://Assets/chicken_leg.png" id="6"]
+
+[sub_resource type="CapsuleShape3D" id="Shape"]
+radius = 0.26
+height = 0.85
+
+[sub_resource type="StandardMaterial3D" id="MatBody"]
+cull_mode = 2
+albedo_texture = ExtResource("3")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="Body"]
+size = Vector3(0.4, 0.4, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="MatFace"]
+cull_mode = 2
+albedo_texture = ExtResource("1")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadHead"]
+size = Vector2(0.32, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="MatHead"]
+cull_mode = 2
+albedo_texture = ExtResource("2")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadHeadT"]
+size = Vector2(0.32, 0.26)
+
+[sub_resource type="QuadMesh" id="QuadHeadS"]
+size = Vector2(0.26, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="MatBeak"]
+cull_mode = 2
+albedo_color = Color(0.85, 0.65, 0.2, 1)
+albedo_texture = ExtResource("4")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="Beak"]
+size = Vector3(0.16, 0.1, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="MatWattle"]
+cull_mode = 2
+albedo_color = Color(0.9, 0.1, 0.1, 1)
+albedo_texture = ExtResource("5")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="Wattle"]
+size = Vector3(0.08, 0.12, 0.06)
+
+[sub_resource type="BoxMesh" id="Wing"]
+size = Vector3(0.04, 0.36, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="MatLeg"]
+cull_mode = 2
+albedo_color = Color(0.95, 0.75, 0.2, 1)
+albedo_texture = ExtResource("6")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="Leg"]
+size = Vector3(0.1, 0.5, 0.1)
+
+[node name="ChickenMob" type="CharacterBody3D" unique_id=1833720920]
+script = ExtResource("1_v8ubd")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=840962404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, -0.1)
+shape = SubResource("Shape")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1667603379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.1)
+material_override = SubResource("MatBody")
+mesh = SubResource("Body")
+
+[node name="Head" type="Node3D" parent="." unique_id=66783975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.2)
+
+[node name="Face" type="MeshInstance3D" parent="Head" unique_id=915379074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.131)
+material_override = SubResource("MatFace")
+mesh = SubResource("QuadHead")
+
+[node name="Back" type="MeshInstance3D" parent="Head" unique_id=1803070726]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.131)
+material_override = SubResource("MatHead")
+mesh = SubResource("QuadHead")
+
+[node name="Top" type="MeshInstance3D" parent="Head" unique_id=1377763355]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.151, 0)
+material_override = SubResource("MatHead")
+mesh = SubResource("QuadHeadT")
+
+[node name="Bottom" type="MeshInstance3D" parent="Head" unique_id=1457478317]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.151, 0)
+material_override = SubResource("MatHead")
+mesh = SubResource("QuadHeadT")
+
+[node name="Left" type="MeshInstance3D" parent="Head" unique_id=1448437965]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.161, 0, 0)
+material_override = SubResource("MatHead")
+mesh = SubResource("QuadHeadS")
+
+[node name="Right" type="MeshInstance3D" parent="Head" unique_id=1969247757]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.161, 0, 0)
+material_override = SubResource("MatHead")
+mesh = SubResource("QuadHeadS")
+
+[node name="Beak" type="MeshInstance3D" parent="." unique_id=149029838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0.42)
+material_override = SubResource("MatBeak")
+mesh = SubResource("Beak")
+
+[node name="Wattle" type="MeshInstance3D" parent="." unique_id=756505086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.35)
+material_override = SubResource("MatWattle")
+mesh = SubResource("Wattle")
+
+[node name="WingLeft" type="MeshInstance3D" parent="." unique_id=776729940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.5, -0.1)
+material_override = SubResource("MatBody")
+mesh = SubResource("Wing")
+
+[node name="WingRight" type="MeshInstance3D" parent="." unique_id=2046116210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.5, -0.1)
+material_override = SubResource("MatBody")
+mesh = SubResource("Wing")
+
+[node name="LegLeft" type="MeshInstance3D" parent="." unique_id=1483551036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.25, -0.1)
+material_override = SubResource("MatLeg")
+mesh = SubResource("Leg")
+
+[node name="LegRight" type="MeshInstance3D" parent="." unique_id=108836559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.25, -0.1)
+material_override = SubResource("MatLeg")
+mesh = SubResource("Leg")

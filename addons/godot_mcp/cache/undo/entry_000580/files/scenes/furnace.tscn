@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cf87mgw15l1lc"]
+
+[ext_resource type="Shader" uid="uid://b0vr8owufu33r" path="res://shaders/furnace.gdshader" id="1"]
+[ext_resource type="Script" uid="uid://b2wbql2142yhp" path="res://scripts/furnace.gd" id="1_s82ge"]
+[ext_resource type="Texture2D" uid="uid://nvgi3gscikp7" path="res://Assets/PECHFACE.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://5cigqvcg0o6p" path="res://Assets/PECHBOK.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dmssp5iaks8mf" path="res://Assets/PECHDOWNUP.png" id="4"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+
+[sub_resource type="ShaderMaterial" id="Mat"]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/face_tex = ExtResource("2")
+shader_parameter/side_tex = ExtResource("3")
+shader_parameter/updown_tex = ExtResource("4")
+
+[sub_resource type="BoxMesh" id="Box"]
+
+[node name="Furnace" type="StaticBody3D" unique_id=1866106414]
+script = ExtResource("1_s82ge")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1884479306]
+shape = SubResource("Shape")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=2041762914]
+material_override = SubResource("Mat")
+mesh = SubResource("Box")

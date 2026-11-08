@@ -1,0 +1,13 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000558/files/scripts/hotbar.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hotbar.gd"
+    }
+  ],
+  "id": "000558",
+  "timestamp": 1793112437.0,
+  "tool": "batch_execute"
+}

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dg8bk7gdk1g8r"]
+
+[ext_resource type="Script" uid="uid://ck88gcy0gcqpv" path="res://scripts/dialog.gd" id="1_pkx4w"]
+
+[node name="Dialog" type="CanvasLayer" unique_id=1744534960]
+script = ExtResource("1_pkx4w")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=82254619]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="Panel" parent="." unique_id=470733373]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -150.0
+offset_right = 350.0
+offset_bottom = 150.0
+
+[node name="Center" type="VBoxContainer" parent="Panel" unique_id=149587690]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 20
+
+[node name="Padding" type="Control" parent="Panel/Center" unique_id=1761512103]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Message" type="Label" parent="Panel/Center" unique_id=1872741531]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Хрю! Привет, путник!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="Panel/Center" unique_id=489577757]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Продолжить"

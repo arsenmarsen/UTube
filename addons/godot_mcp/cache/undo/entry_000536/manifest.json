@@ -1,0 +1,23 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000536/files/scenes/menu.tscn",
+      "kind": "deleted",
+      "path": "res://scenes/menu.tscn"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000536/files/scripts/menu.gd",
+      "kind": "deleted",
+      "path": "res://scripts/menu.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000536/files/scripts/level_button.gd",
+      "kind": "deleted",
+      "path": "res://scripts/level_button.gd"
+    }
+  ],
+  "id": "000536",
+  "timestamp": 1793106631.0,
+  "tool": "batch_execute"
+}

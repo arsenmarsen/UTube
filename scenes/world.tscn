@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bathf8qk2dk0b"]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_script"]
+[ext_resource type="MeshLibrary" path="res://resources/grass_library.tres" id="2_lib"]
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Grid" type="GridMap" parent="."]
+mesh_library = ExtResource("2_lib")
+cell_size = Vector3(1, 1, 1)

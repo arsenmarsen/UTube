@@ -1,0 +1,18 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000555/files/scripts/chicken.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/chicken.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000555/files/scenes/chicken_raw.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/chicken_raw.tscn"
+    }
+  ],
+  "id": "000555",
+  "timestamp": 1793112084.0,
+  "tool": "batch_execute"
+}

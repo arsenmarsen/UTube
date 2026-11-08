@@ -1,0 +1,23 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000391/files/scripts/hotbar.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hotbar.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000391/files/scripts/dialog.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/dialog.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000391/files/scripts/level_1.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/level_1.gd"
+    }
+  ],
+  "id": "000391",
+  "timestamp": 1793088087.0,
+  "tool": "batch_execute"
+}

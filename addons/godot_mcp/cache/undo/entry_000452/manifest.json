@@ -1,0 +1,18 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000452/files/scenes/gold_pickup.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/gold_pickup.tscn"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000452/files/scripts/hand.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hand.gd"
+    }
+  ],
+  "id": "000452",
+  "timestamp": 1793095323.0,
+  "tool": "batch_execute"
+}

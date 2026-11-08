@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://edpw72vao2tg"]
+
+[ext_resource type="Script" uid="uid://xjlx01npjvrd" path="res://scripts/arrow_pickup.gd" id="1_qsx5o"]
+[ext_resource type="Texture2D" uid="uid://dsur3gxaw7wo1" path="res://Assets/arrow.png" id="2_jisnv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_npude"]
+radius = 1.0
+
+[node name="ArrowPickup" type="Node3D" unique_id=285122398]
+script = ExtResource("1_qsx5o")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1941588449]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.2, 0)
+pixel_size = 0.005
+billboard = 1
+texture_filter = 4
+texture = ExtResource("2_jisnv")
+
+[node name="Area" type="Area3D" parent="." unique_id=118296437]
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Area" unique_id=1733403906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("SphereShape3D_npude")

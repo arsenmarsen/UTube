@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://scenes/_gen_pig_body.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/_gen_pig_body.tscn"
+    }
+  ],
+  "id": "000368",
+  "timestamp": 1793085003.0,
+  "tool": "create_scene"
+}

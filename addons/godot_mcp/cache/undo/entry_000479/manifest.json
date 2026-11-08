@@ -1,0 +1,13 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000479/files/scenes/witch.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/witch.tscn"
+    }
+  ],
+  "id": "000479",
+  "timestamp": 1793098216.0,
+  "tool": "batch_execute"
+}

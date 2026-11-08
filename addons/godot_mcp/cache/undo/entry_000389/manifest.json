@@ -1,0 +1,13 @@
+{
+  "args_summary": "remove_node(scene_path=res://scenes/level_1.tscn, node_path=Dialog)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000389/files/scenes/level_1.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/level_1.tscn"
+    }
+  ],
+  "id": "000389",
+  "timestamp": 1793087283.0,
+  "tool": "remove_node"
+}

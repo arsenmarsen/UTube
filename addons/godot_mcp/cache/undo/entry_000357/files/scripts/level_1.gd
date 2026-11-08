@@ -1,0 +1,74 @@
+extends Node3D
+
+const MENU := "res://scenes/menu.tscn"
+
+var world: Node3D
+var player: CharacterBody3D
+var touch_ui: Control
+var hunger: Control
+var hotbar: Control
+var day_cycle: Control
+
+
+func _ready() -> void:
+	world = $World
+	player = $Player
+	touch_ui = get_node_or_null("UI/TouchUI")
+	hunger = get_node_or_null("UI/Hunger")
+	hotbar = get_node_or_null("UI/Hotbar")
+	day_cycle = get_node_or_null("UI/DayCycle")
+	player.break_requested.connect(world.on_break_requested)
+	if hunger:
+		player.ate.connect(hunger.feed)
+		hunger.died.connect(_on_died)
+	if hotbar:
+		player.bind_hotbar(hotbar)
+	player.bind_grid(world.grid)
+	world.chicken_picked.connect(_on_chicken_picked)
+	world.dirt_picked.connect(_on_dirt_picked)
+	if day_cycle:
+		day_cycle.setup($Sun, $Environment)
+		day_cycle.night_started.connect(world.start_night)
+		day_cycle.day_started.connect(_on_day_started)
+	world.player_hit.connect(_on_player_hit)
+	world.all_zombies_dead.connect(_on_all_zombies_dead)
+	world.spawn_chicken()
+	if touch_ui:
+		if OS.has_feature("mobile"):
+			touch_ui.move_changed.connect(player.set_move)
+			touch_ui.look_delta.connect(player.look)
+			touch_ui.break_block.connect(player.attack)
+		else:
+			touch_ui.hide()
+
+
+func _on_player_hit(amount: int) -> void:
+	if hunger:
+		hunger.damage(amount)
+	player.on_hit()
+
+
+func _on_all_zombies_dead() -> void:
+	if day_cycle:
+		day_cycle.start_day()
+
+
+func _on_dirt_picked() -> void:
+	if hotbar:
+		hotbar.add_item("dirt", 1)
+		player._on_slot_changed(hotbar.selected)
+
+
+func _on_day_started(_day_number: int) -> void:
+	world.spawn_chicken()
+
+
+func _on_chicken_picked() -> void:
+	if hotbar:
+		hotbar.add_item("chicken", 1)
+		player._on_slot_changed(hotbar.selected)
+
+
+func _on_died() -> void:
+	await get_tree().create_timer(5.0).timeout
+	get_tree().change_scene_to_file(MENU)

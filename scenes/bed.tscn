@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/bed_wood.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/bed_red_dark.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/bed_red_light.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/bed_gray.png" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/bed_head_top.png" id="5"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1, 0.62, 2)
+
+[sub_resource type="StandardMaterial3D" id="MatWood"]
+albedo_texture = ExtResource("1")
+texture_filter = 0
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatRedDark"]
+albedo_texture = ExtResource("2")
+texture_filter = 0
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatRedLight"]
+albedo_texture = ExtResource("3")
+texture_filter = 0
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatGray"]
+albedo_texture = ExtResource("4")
+texture_filter = 0
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="MatPillow"]
+albedo_texture = ExtResource("5")
+texture_filter = 0
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="FrameBox"]
+size = Vector3(0.9, 0.1, 1.9)
+
+[sub_resource type="BoxMesh" id="LegBox"]
+size = Vector3(0.12, 0.3, 0.12)
+
+[sub_resource type="BoxMesh" id="BlanketBox"]
+size = Vector3(0.9, 0.22, 1.35)
+
+[sub_resource type="BoxMesh" id="BlanketTopBox"]
+size = Vector3(0.82, 0.02, 1.27)
+
+[sub_resource type="BoxMesh" id="HeadBox"]
+size = Vector3(0.9, 0.22, 0.5)
+
+[sub_resource type="BoxMesh" id="HeadTopBox"]
+size = Vector3(0.82, 0.02, 0.42)
+
+[node name="Bed" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("Shape")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("FrameBox")
+material_override = SubResource("MatWood")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 0.15, 0.89)
+mesh = SubResource("LegBox")
+material_override = SubResource("MatWood")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 0.15, 0.89)
+mesh = SubResource("LegBox")
+material_override = SubResource("MatWood")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 0.15, -0.89)
+mesh = SubResource("LegBox")
+material_override = SubResource("MatWood")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39, 0.15, -0.89)
+mesh = SubResource("LegBox")
+material_override = SubResource("MatWood")
+
+[node name="BlanketBody" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -0.25)
+mesh = SubResource("BlanketBox")
+material_override = SubResource("MatRedDark")
+
+[node name="BlanketTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, -0.25)
+mesh = SubResource("BlanketTopBox")
+material_override = SubResource("MatRedLight")
+
+[node name="HeadFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.68)
+mesh = SubResource("HeadBox")
+material_override = SubResource("MatGray")
+
+[node name="HeadTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0.68)
+mesh = SubResource("HeadTopBox")
+material_override = SubResource("MatPillow")

@@ -1,0 +1,13 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000569/files/scripts/furnace_ui.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/furnace_ui.gd"
+    }
+  ],
+  "id": "000569",
+  "timestamp": 1793112782.0,
+  "tool": "batch_execute"
+}

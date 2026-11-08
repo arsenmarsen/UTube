@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dfeaqo7gpbckd"]
+
+[ext_resource type="Script" uid="uid://de54r4201msp3" path="res://scripts/tools/gen_creeper.gd" id="1_h1tly"]
+
+[node name="GenCreeper" type="Node" unique_id=234242014]
+script = ExtResource("1_h1tly")

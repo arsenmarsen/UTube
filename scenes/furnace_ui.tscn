@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bsb8mpimuubfb"]
+
+[ext_resource type="Script" uid="uid://bxk1q2sngfr8w" path="res://scripts/furnace_ui.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.776, 0.776, 0.776, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.216, 0.216, 0.216, 1)
+
+[sub_resource type="StyleBoxFlat" id="SlotStyle"]
+bg_color = Color(0.545, 0.545, 0.545, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.216, 0.216, 0.216, 1)
+
+[sub_resource type="StyleBoxFlat" id="BarBg"]
+bg_color = Color(0.545, 0.545, 0.545, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.216, 0.216, 0.216, 1)
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+bg_color = Color(0.5, 0.75, 0.35, 1)
+
+[node name="FurnaceUI" type="CanvasLayer" unique_id=1435461041]
+script = ExtResource("1")
+
+[node name="Panel" type="Panel" parent="." unique_id=1905597859]
+offset_left = 300.0
+offset_top = 130.0
+offset_right = 900.0
+offset_bottom = 460.0
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="InputSlot" type="Panel" parent="Panel" unique_id=161945752]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 60.0
+offset_right = 172.0
+offset_bottom = 112.0
+theme_override_styles/panel = SubResource("SlotStyle")
+
+[node name="InputIcon" type="TextureRect" parent="Panel/InputSlot" unique_id=1928322178]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FuelSlot" type="Panel" parent="Panel" unique_id=496568761]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 170.0
+offset_right = 172.0
+offset_bottom = 222.0
+theme_override_styles/panel = SubResource("SlotStyle")
+
+[node name="OutputSlot" type="Panel" parent="Panel" unique_id=1662222855]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 80.0
+offset_right = 492.0
+offset_bottom = 132.0
+theme_override_styles/panel = SubResource("SlotStyle")
+
+[node name="OutputIcon" type="TextureRect" parent="Panel/OutputSlot" unique_id=869294100]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Progress" type="ProgressBar" parent="Panel" unique_id=1850405561]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 90.0
+offset_right = 410.0
+offset_bottom = 120.0
+theme_override_styles/background = SubResource("BarBg")
+theme_override_styles/fill = SubResource("BarFill")
+show_percentage = false
+
+[node name="CloseBtn" type="Button" parent="Panel" unique_id=2128786609]
+layout_mode = 0
+offset_left = 554.0
+offset_top = 10.0
+offset_right = 590.0
+offset_bottom = 46.0
+text = "X"
+
+[connection signal="gui_input" from="Panel/InputSlot" to="." method="_on_slot_input_gui_input"]
+[connection signal="gui_input" from="Panel/OutputSlot" to="." method="_on_slot_output_gui_input"]

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://scripts/dialog.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/dialog.gd"
+    }
+  ],
+  "id": "000375",
+  "timestamp": 1793085940.0,
+  "tool": "create_script"
+}

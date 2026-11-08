@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://scenes/_gen_witch.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/_gen_witch.tscn"
+    }
+  ],
+  "id": "000476",
+  "timestamp": 1793098095.0,
+  "tool": "create_scene"
+}

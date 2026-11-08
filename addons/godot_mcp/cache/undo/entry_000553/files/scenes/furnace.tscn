@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/PECHFACE.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/PECHBOK.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/PECHDOWNUP.png" id="3"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatFace"]
+albedo_texture = ExtResource("1")
+texture_filter = 0
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="MatSide"]
+albedo_texture = ExtResource("2")
+texture_filter = 0
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="MatUpDown"]
+albedo_texture = ExtResource("3")
+texture_filter = 0
+cull_mode = 2
+
+[sub_resource type="QuadMesh" id="Quad"]
+size = Vector2(1, 1)
+
+[node name="Furnace" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.501)
+mesh = SubResource("Quad")
+material_override = SubResource("MatFace")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.501)
+mesh = SubResource("Quad")
+material_override = SubResource("MatSide")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.501, 0, 0)
+mesh = SubResource("Quad")
+material_override = SubResource("MatSide")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.501, 0, 0)
+mesh = SubResource("Quad")
+material_override = SubResource("MatSide")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.501, 0)
+mesh = SubResource("Quad")
+material_override = SubResource("MatUpDown")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.501, 0)
+mesh = SubResource("Quad")
+material_override = SubResource("MatUpDown")

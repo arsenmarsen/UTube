@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/tools/gen_cracks.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000459/files/scripts/tools/gen_cracks.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/tools/gen_cracks.gd"
+    }
+  ],
+  "id": "000459",
+  "timestamp": 1793095682.0,
+  "tool": "write_file"
+}

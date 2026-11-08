@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/dialog.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000396/files/scripts/dialog.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/dialog.gd"
+    }
+  ],
+  "id": "000396",
+  "timestamp": 1793088374.0,
+  "tool": "write_file"
+}

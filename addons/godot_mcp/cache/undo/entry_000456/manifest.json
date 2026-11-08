@@ -1,0 +1,23 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000456/files/scripts/player.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/player.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000456/files/scripts/world.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/world.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000456/files/scripts/level_1.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/level_1.gd"
+    }
+  ],
+  "id": "000456",
+  "timestamp": 1793095479.0,
+  "tool": "batch_execute"
+}

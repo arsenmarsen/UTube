@@ -1,0 +1,13 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000395/files/scripts/dialog.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/dialog.gd"
+    }
+  ],
+  "id": "000395",
+  "timestamp": 1793088254.0,
+  "tool": "batch_execute"
+}

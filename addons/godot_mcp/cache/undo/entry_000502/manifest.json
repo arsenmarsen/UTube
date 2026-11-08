@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000502/files/scripts/hand.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hand.gd"
+    }
+  ],
+  "id": "000502",
+  "timestamp": 1793101289.0,
+  "tool": "edit_script"
+}

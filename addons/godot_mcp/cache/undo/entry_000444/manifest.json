@@ -1,0 +1,18 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000444/files/scripts/zombie.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/zombie.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000444/files/scenes/baby_zombie.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/baby_zombie.tscn"
+    }
+  ],
+  "id": "000444",
+  "timestamp": 1793094162.0,
+  "tool": "batch_execute"
+}

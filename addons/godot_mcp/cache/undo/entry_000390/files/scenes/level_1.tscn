@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b4ooj1x81ewh3"]
+
+[ext_resource type="Script" uid="uid://jx2hqkb7ixh3" path="res://scripts/level_1.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bathf8qk2dk0b" path="res://scenes/world.tscn" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://ch4gqh4nvj7pq" path="res://scenes/player.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bobwq566bj0w3" path="res://scenes/ui.tscn" id="4_jyhfs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sugp2"]
+sky_top_color = Color(0.16470589, 0.30980393, 0.5411765, 1)
+sky_horizon_color = Color(0.56078434, 0.65882355, 0.78431374, 1)
+ground_bottom_color = Color(0.14901961, 0.19215687, 0.12156863, 1)
+ground_horizon_color = Color(0.56078434, 0.65882355, 0.78431374, 1)
+
+[sub_resource type="Sky" id="Sky_jyhfs"]
+sky_material = SubResource("ProceduralSkyMaterial_sugp2")
+
+[sub_resource type="Environment" id="Environment_tbgi4"]
+background_mode = 2
+sky = SubResource("Sky_jyhfs")
+ambient_light_source = 3
+ambient_light_energy = 0.28
+tonemap_mode = 2
+tonemap_exposure = 0.75
+
+[node name="Main" type="Node3D" unique_id=496153758]
+script = ExtResource("1_sugp2")
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=221782926]
+environment = SubResource("Environment_tbgi4")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1878304969]
+transform = Transform3D(0.7648422, 0.5420905, -0.34807226, 0, 0.5403023, 0.84147096, 0.64421767, -0.64359254, 0.41324598, 0, 0, 0)
+light_energy = 0.75
+shadow_enabled = true
+shadow_normal_bias = 1.0
+shadow_opacity = 0.5
+shadow_blur = 2.0
+
+[node name="Player" parent="." unique_id=879382072 instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[node name="World" parent="." unique_id=1971691862 instance=ExtResource("3_jyhfs")]
+
+[node name="UI" parent="." unique_id=1169249226 instance=ExtResource("4_jyhfs")]

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://scenes/arrow_pickup.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/arrow_pickup.tscn"
+    }
+  ],
+  "id": "000406",
+  "timestamp": 1793090507.0,
+  "tool": "create_scene"
+}

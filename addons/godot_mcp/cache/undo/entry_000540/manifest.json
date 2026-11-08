@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://scripts/audio.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/audio.gd"
+    }
+  ],
+  "id": "000540",
+  "timestamp": 1793108462.0,
+  "tool": "create_script"
+}

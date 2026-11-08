@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/tools/gen_witch.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000481/files/scripts/tools/gen_witch.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/tools/gen_witch.gd"
+    }
+  ],
+  "id": "000481",
+  "timestamp": 1793098399.0,
+  "tool": "write_file"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "add_node(scene_path=res://scenes/furnace.tscn, node_name=FireLight, node_type=OmniLight3D)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000605/files/scenes/furnace.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/furnace.tscn"
+    }
+  ],
+  "id": "000605",
+  "timestamp": 1793115433.0,
+  "tool": "add_node"
+}

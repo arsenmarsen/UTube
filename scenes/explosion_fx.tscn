@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b375uo8cst8ij"]
+
+[ext_resource type="Script" uid="uid://c3lld1gxvqe54" path="res://scripts/explosion_fx.gd" id="1_rpbed"]
+
+[node name="ExplosionFX" type="Node3D" unique_id=381624418]
+script = ExtResource("1_rpbed")

@@ -1,0 +1,13 @@
+{
+  "args_summary": "attach_script(scene_path=res://scenes/pig.tscn, node_path=.)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000374/files/scenes/pig.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/pig.tscn"
+    }
+  ],
+  "id": "000374",
+  "timestamp": 1793085924.0,
+  "tool": "attach_script"
+}

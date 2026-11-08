@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3iegaiu8llc8"]
+
+[ext_resource type="Script" uid="uid://duo7dlg2o121i" path="res://scripts/tools/gen_cracks.gd" id="1_bkh13"]
+
+[node name="GenCracks" type="Node" unique_id=409073306]
+script = ExtResource("1_bkh13")

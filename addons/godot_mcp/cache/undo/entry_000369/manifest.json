@@ -1,0 +1,13 @@
+{
+  "args_summary": "call_method(scene_path=res://scenes/_gen_pig_body.tscn, node_path=., method=generate)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000369/files/scenes/_gen_pig_body.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/_gen_pig_body.tscn"
+    }
+  ],
+  "id": "000369",
+  "timestamp": 1793085013.0,
+  "tool": "call_method"
+}

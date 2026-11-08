@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://scripts/tools/gen_pig.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/tools/gen_pig.gd"
+    }
+  ],
+  "id": "000360",
+  "timestamp": 1793084262.0,
+  "tool": "create_script"
+}

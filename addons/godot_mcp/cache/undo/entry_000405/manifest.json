@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://scripts/arrow_pickup.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/arrow_pickup.gd"
+    }
+  ],
+  "id": "000405",
+  "timestamp": 1793090492.0,
+  "tool": "create_script"
+}

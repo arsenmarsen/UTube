@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scripts/pig.gd)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000400/files/scripts/pig.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/pig.gd"
+    }
+  ],
+  "id": "000400",
+  "timestamp": 1793090180.0,
+  "tool": "write_file"
+}

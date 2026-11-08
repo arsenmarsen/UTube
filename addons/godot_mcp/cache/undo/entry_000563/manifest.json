@@ -1,0 +1,18 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000563/files/scenes/furnace_ui.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/furnace_ui.tscn"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000563/files/scenes/furnace.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/furnace.tscn"
+    }
+  ],
+  "id": "000563",
+  "timestamp": 1793112597.0,
+  "tool": "batch_execute"
+}

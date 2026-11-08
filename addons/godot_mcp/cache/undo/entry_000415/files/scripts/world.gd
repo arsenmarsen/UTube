@@ -1,0 +1,240 @@
+extends Node3D
+
+signal chicken_picked
+signal dirt_picked
+signal pig_reached_player
+signal arrow_picked
+signal player_hit(amount: int)
+signal all_zombies_dead
+
+const BED := preload("res://scenes/bed.tscn")
+const CHICKEN_MOB := preload("res://scenes/chicken_mob.tscn")
+const COOKED := preload("res://scenes/chicken.tscn")
+const ZOMBIE := preload("res://scenes/zombie.tscn")
+const SKELETON := preload("res://scenes/skeleton.tscn")
+const CREEPER := preload("res://scenes/creeper.tscn")
+const DIRT := preload("res://scenes/dirt.tscn")
+const PIG := preload("res://scenes/pig.tscn")
+const ARROW_PICKUP := preload("res://scenes/arrow_pickup.tscn")
+const GRASS := 0
+const FIELD := 16
+
+@onready var grid: GridMap = $Grid
+
+var _zombies_alive := 0
+var _wave_index := 0
+var _waves_this_night := 2
+var _night_active := false
+var _night_number := 0
+var _chicken_alive := false
+var _chicken_node: Node = null
+var _pig_node: Node = null
+
+
+func _ready() -> void:
+	_spawn_field()
+	_spawn_bed()
+
+
+func _spawn_pig() -> void:
+	var p: Node3D = PIG.instantiate()
+	p.position = _edge_position()
+	p.reached_player.connect(_on_pig_reached)
+	_pig_node = p
+	add_child(p)
+
+
+func get_pig() -> Node3D:
+	if is_instance_valid(_pig_node):
+		return _pig_node
+	return null
+
+
+func _on_pig_reached() -> void:
+	pig_reached_player.emit()
+
+
+func spawn_pig() -> void:
+	if is_instance_valid(_pig_node):
+		return
+	_spawn_pig()
+
+
+func _spawn_field() -> void:
+	for x in range(-FIELD, FIELD):
+		for z in range(-FIELD, FIELD):
+			grid.set_cell_item(Vector3i(x, 0, z), GRASS)
+
+
+func _spawn_bed() -> void:
+	var bed: Node3D = BED.instantiate()
+	bed.position = Vector3(0, 1.0, 0)
+	add_child(bed)
+
+
+func start_night() -> void:
+	if _night_active:
+		return
+	_night_active = true
+	_zombies_alive = 0
+	_wave_index = 0
+	_waves_this_night = 3 if _night_number >= 2 else 2
+	_spawn_next_wave()
+
+
+func _spawn_next_wave() -> void:
+	_wave_index += 1
+	var z := 0
+	var s := 0
+	var c := 0
+	if _night_number == 0:
+		z = 3
+	elif _night_number == 1:
+		if _wave_index == 1:
+			z = 3; s = 1
+		else:
+			z = 2; s = 2
+	else:
+		if _wave_index == 1:
+			z = 2; s = 1; c = 1
+		elif _wave_index == 2:
+			s = 3; c = 1
+		else:
+			c = 3
+	for i in z:
+		var mob: Node3D = ZOMBIE.instantiate()
+		mob.position = _edge_position()
+		mob.player_hit.connect(_on_zombie_hit)
+		mob.died.connect(_on_zombie_dead_drop)
+		_zombies_alive += 1
+		add_child(mob)
+	for i in s:
+		var mob: Node3D = SKELETON.instantiate()
+		mob.position = _edge_position()
+		mob.player_hit.connect(_on_zombie_hit)
+		mob.died.connect(_on_skeleton_dead_drop)
+		_zombies_alive += 1
+		add_child(mob)
+	for i in c:
+		var mob: Node3D = CREEPER.instantiate()
+		mob.position = _edge_position()
+		mob.player_hit.connect(_on_zombie_hit)
+		mob.died.connect(_on_zombie_died)
+		mob.exploded.connect(_on_creeper_exploded)
+		_zombies_alive += 1
+		add_child(mob)
+
+
+func _edge_position() -> Vector3:
+	for attempt in 30:
+		var edge := randi_range(0, 3)
+		var r := FIELD - 2
+		var p: Vector3
+		match edge:
+			0: p = Vector3(r, 1.0, randi_range(-r, r))
+			1: p = Vector3(-r, 1.0, randi_range(-r, r))
+			2: p = Vector3(randi_range(-r, r), 1.0, r)
+			_: p = Vector3(randi_range(-r, r), 1.0, -r)
+		var cell := Vector3i(int(p.x), 0, int(p.z))
+		if grid.get_cell_item(cell) != GridMap.INVALID_CELL_ITEM:
+			return p
+	return Vector3(0, 1.5, 0)
+
+
+func _on_zombie_hit(amount: int) -> void:
+	player_hit.emit(amount)
+
+
+func _on_zombie_dead_drop(pos: Vector3) -> void:
+	var dirt: Node3D = DIRT.instantiate()
+	dirt.position = pos + Vector3(0, 0.5, 0)
+	dirt.picked_up.connect(_on_dirt_picked)
+	add_child(dirt)
+	_on_zombie_died()
+
+
+func _on_dirt_picked() -> void:
+	dirt_picked.emit()
+
+
+func _on_skeleton_dead_drop(pos: Vector3) -> void:
+	var arrow: Node3D = ARROW_PICKUP.instantiate()
+	arrow.position = pos + Vector3(0, 0.5, 0)
+	arrow.picked_up.connect(_on_arrow_picked)
+	add_child(arrow)
+	_on_zombie_died()
+
+
+func _on_arrow_picked() -> void:
+	arrow_picked.emit()
+
+
+func _on_zombie_died() -> void:
+	_zombies_alive -= 1
+	if not _night_active or _zombies_alive > 0:
+		return
+	if _wave_index < _waves_this_night:
+		_spawn_next_wave()
+	else:
+		_night_active = false
+		_night_number += 1
+		all_zombies_dead.emit()
+
+
+func _on_creeper_exploded(pos: Vector3) -> void:
+	var ground := grid.to_local(pos)
+	ground.y = 0.0
+	var center := grid.local_to_map(ground)
+	var candidates: Array[Vector3i] = []
+	for dx in 2:
+		for dz in 2:
+			candidates.append(center + Vector3i(dx, 0, dz))
+	candidates.shuffle()
+	var broken := 0
+	for cell in candidates:
+		if broken >= 3:
+			break
+		if grid.get_cell_item(cell) != GridMap.INVALID_CELL_ITEM:
+			grid.set_cell_item(cell, GridMap.INVALID_CELL_ITEM)
+			broken += 1
+
+
+func spawn_chicken() -> void:
+	if _chicken_alive and is_instance_valid(_chicken_node):
+		return
+	var c: Node3D = CHICKEN_MOB.instantiate()
+	var x := randi_range(-FIELD + 2, FIELD - 2)
+	var z := randi_range(-FIELD + 2, FIELD - 2)
+	c.position = Vector3(x, 1.0, z)
+	c.died_at.connect(_on_chicken_died)
+	_chicken_alive = true
+	_chicken_node = c
+	add_child(c)
+
+
+func _on_chicken_died(pos: Vector3) -> void:
+	_chicken_alive = false
+	_chicken_node = null
+	var drop: Node3D = COOKED.instantiate()
+	drop.position = pos + Vector3(0, 0.3, 0)
+	drop.picked_up.connect(_on_cooked_picked)
+	add_child(drop)
+	if not _night_active:
+		await get_tree().create_timer(2.0).timeout
+		if not _night_active:
+			spawn_chicken()
+
+
+func on_break_requested(collider: Object, hit_pos: Vector3) -> void:
+	if collider == null:
+		return
+	if collider.has_method("take_damage"):
+		collider.take_damage()
+	elif collider == grid:
+		var local := grid.to_local(hit_pos)
+		var cell := grid.local_to_map(local)
+		grid.set_cell_item(cell, GridMap.INVALID_CELL_ITEM)
+
+
+func _on_cooked_picked() -> void:
+	chicken_picked.emit()

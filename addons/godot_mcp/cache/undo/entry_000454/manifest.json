@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_scene(scene_path=res://scenes/_gen_cracks.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/_gen_cracks.tscn"
+    }
+  ],
+  "id": "000454",
+  "timestamp": 1793095433.0,
+  "tool": "create_scene"
+}

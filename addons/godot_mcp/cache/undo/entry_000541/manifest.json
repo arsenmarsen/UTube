@@ -1,0 +1,13 @@
+{
+  "args_summary": "setup_autoload(path=res://scripts/audio.gd, name=Audio)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000541/files/project.godot",
+      "kind": "snapshot",
+      "path": "res://project.godot"
+    }
+  ],
+  "id": "000541",
+  "timestamp": 1793108482.0,
+  "tool": "setup_autoload"
+}

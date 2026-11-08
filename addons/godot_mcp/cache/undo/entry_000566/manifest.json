@@ -1,0 +1,13 @@
+{
+  "args_summary": "instance_scene(scene_path=res://scenes/level_1.tscn, node_name=FurnaceUI)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000566/files/scenes/level_1.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/level_1.tscn"
+    }
+  ],
+  "id": "000566",
+  "timestamp": 1793112668.0,
+  "tool": "instance_scene"
+}

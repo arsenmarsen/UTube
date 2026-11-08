@@ -1,0 +1,33 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000449/files/scripts/world.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/world.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000449/files/scripts/hotbar.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hotbar.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000449/files/scripts/hand.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hand.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000449/files/scripts/player.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/player.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000449/files/scripts/level_1.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/level_1.gd"
+    }
+  ],
+  "id": "000449",
+  "timestamp": 1793095209.0,
+  "tool": "batch_execute"
+}

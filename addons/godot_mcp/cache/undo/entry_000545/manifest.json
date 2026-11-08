@@ -1,0 +1,13 @@
+{
+  "args_summary": "edit_script",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000545/files/scripts/audio.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/audio.gd"
+    }
+  ],
+  "id": "000545",
+  "timestamp": 1793110254.0,
+  "tool": "edit_script"
+}

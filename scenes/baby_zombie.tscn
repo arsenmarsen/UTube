@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/zombie.tscn" id="1"]
+
+[node name="BabyZombie" instance=ExtResource("1")]
+model_scale = 0.55
+speed_multiplier = 4.5
+limb_scale = 0.7
+walk_swing = 0.8
+max_health_override = 8
+damage_override = 4

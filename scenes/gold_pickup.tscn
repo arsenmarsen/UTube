@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b01das8gudsc0"]
+
+[ext_resource type="Script" uid="uid://bdr5c72fypsh7" path="res://scripts/gold_pickup.gd" id="1_up3q6"]
+[ext_resource type="Texture2D" uid="uid://2xmrok3n5f6i" path="res://Assets/GOLD.png" id="2_hmf0f"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ucg08"]
+radius = 1.0
+
+[node name="GoldPickup" type="Node3D" unique_id=1353257528]
+script = ExtResource("1_up3q6")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=457239230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+pixel_size = 0.001
+texture_filter = 4
+texture = ExtResource("2_hmf0f")
+
+[node name="Area" type="Area3D" parent="." unique_id=533009417]
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Area" unique_id=460209515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("SphereShape3D_ucg08")

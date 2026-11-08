@@ -1,0 +1,13 @@
+{
+  "args_summary": "instance_scene(scene_path=res://scenes/level_1.tscn, node_name=Dialog)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000378/files/scenes/level_1.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/level_1.tscn"
+    }
+  ],
+  "id": "000378",
+  "timestamp": 1793085980.0,
+  "tool": "instance_scene"
+}

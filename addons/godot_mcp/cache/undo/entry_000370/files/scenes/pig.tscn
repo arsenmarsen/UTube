@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/facepig.png" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="Shape"]
+radius = 0.35
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="MatFace"]
+albedo_texture = ExtResource("1")
+texture_filter = 0
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat"]
+albedo_color = Color(0.6, 0.6, 0.6, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="HeadBox"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BodyBox"]
+size = Vector3(0.625, 0.5, 1.0)
+
+[sub_resource type="BoxMesh" id="LegBox"]
+size = Vector3(0.25, 0.375, 0.25)
+
+[sub_resource type="QuadMesh" id="FaceQuad"]
+size = Vector2(0.5, 0.5)
+
+[node name="Pig" type="CharacterBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Shape")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.1)
+mesh = SubResource("BodyBox")
+material_override = SubResource("Mat")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+mesh = SubResource("HeadBox")
+material_override = SubResource("Mat")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.752)
+mesh = SubResource("FaceQuad")
+material_override = SubResource("MatFace")
+
+[node name="LegFrontLeft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.375, 0.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegFrontLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
+mesh = SubResource("LegBox")
+material_override = SubResource("Mat")
+
+[node name="LegFrontRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.375, 0.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegFrontRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
+mesh = SubResource("LegBox")
+material_override = SubResource("Mat")
+
+[node name="LegBackLeft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.375, -0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegBackLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
+mesh = SubResource("LegBox")
+material_override = SubResource("Mat")
+
+[node name="LegBackRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.375, -0.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegBackRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0)
+mesh = SubResource("LegBox")
+material_override = SubResource("Mat")

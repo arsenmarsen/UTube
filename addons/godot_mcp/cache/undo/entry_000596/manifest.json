@@ -1,0 +1,13 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000596/files/scripts/day_cycle.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/day_cycle.gd"
+    }
+  ],
+  "id": "000596",
+  "timestamp": 1793114448.0,
+  "tool": "batch_execute"
+}

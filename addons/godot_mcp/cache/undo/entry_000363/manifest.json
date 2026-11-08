@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/pig.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/pig.tscn"
+    }
+  ],
+  "id": "000363",
+  "timestamp": 1793084350.0,
+  "tool": "write_file"
+}

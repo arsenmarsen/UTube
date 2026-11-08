@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scenes/sword.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000505/files/scenes/sword.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/sword.tscn"
+    }
+  ],
+  "id": "000505",
+  "timestamp": 1793101615.0,
+  "tool": "write_file"
+}

@@ -1,0 +1,13 @@
+{
+  "args_summary": "write_file(path=res://scenes/pig.tscn)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000365/files/scenes/pig.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/pig.tscn"
+    }
+  ],
+  "id": "000365",
+  "timestamp": 1793084691.0,
+  "tool": "write_file"
+}

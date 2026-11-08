@@ -1,0 +1,13 @@
+{
+  "args_summary": "call_method(scene_path=res://scenes/_gen_witch.tscn, node_path=., method=generate)",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000482/files/scenes/_gen_witch.tscn",
+      "kind": "snapshot",
+      "path": "res://scenes/_gen_witch.tscn"
+    }
+  ],
+  "id": "000482",
+  "timestamp": 1793098410.0,
+  "tool": "call_method"
+}

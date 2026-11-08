@@ -1,0 +1,23 @@
+{
+  "args_summary": "batch_execute",
+  "files": [
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000590/files/scripts/furnace.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/furnace.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000590/files/scripts/furnace_ui.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/furnace_ui.gd"
+    },
+    {
+      "backup": "res://addons/godot_mcp/cache/undo/entry_000590/files/scripts/hotbar.gd",
+      "kind": "snapshot",
+      "path": "res://scripts/hotbar.gd"
+    }
+  ],
+  "id": "000590",
+  "timestamp": 1793114124.0,
+  "tool": "batch_execute"
+}

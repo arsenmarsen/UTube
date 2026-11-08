@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/furnace.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/furnace.tscn"
+    }
+  ],
+  "id": "000547",
+  "timestamp": 1793110912.0,
+  "tool": "write_file"
+}

@@ -1,0 +1,12 @@
+{
+  "args_summary": "create_script(path=res://scripts/witch.gd)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scripts/witch.gd"
+    }
+  ],
+  "id": "000490",
+  "timestamp": 1793099583.0,
+  "tool": "create_script"
+}

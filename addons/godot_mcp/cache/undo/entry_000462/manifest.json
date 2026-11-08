@@ -1,0 +1,12 @@
+{
+  "args_summary": "write_file(path=res://scenes/villager.tscn)",
+  "files": [
+    {
+      "kind": "created",
+      "path": "res://scenes/villager.tscn"
+    }
+  ],
+  "id": "000462",
+  "timestamp": 1793096304.0,
+  "tool": "write_file"
+}
